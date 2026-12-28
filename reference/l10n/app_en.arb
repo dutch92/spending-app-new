@@ -1,0 +1,226 @@
+{
+  "@@locale": "en",
+  "appName": "Spending App",
+  "subtitle": "Personal expense tracker",
+  "add": "Add",
+  "history": "History",
+  "statistics": "Statistics",
+  "settings": "Settings",
+  "quickEntry": "QUICK ENTRY",
+  "newExpense": "New expense",
+  "expenseAmount": "Expense amount",
+  "category": "Category",
+  "allCategories": "All categories",
+  "groceries": "Groceries",
+  "health": "Health",
+  "other": "Other",
+  "cafe": "Cafe",
+  "kids": "Kids",
+  "subscriptions": "Subscriptions",
+  "transport": "Transport",
+  "gifts": "Gifts",
+  "optionalDetails": "Comment, date and time",
+  "saveExpense": "Save expense",
+  "comingSoon": "Local storage is coming next. Nothing has been saved yet.",
+  "noExpenses": "No expenses yet.",
+  "noStatistics": "Statistics will appear after expenses are saved.",
+  "backupTitle": "Backups",
+  "backupHint": "Manual backups to a file and cloud providers will be added in a later stage.",
+  "language": "Language",
+  "systemLanguage": "System language",
+  "russian": "Russian",
+  "english": "English",
+  "german": "German",
+  "spanish": "Spanish",
+  "about": "About",
+  "previewCaption": "Expenses are stored locally on this device.",
+  "amountExample": "0",
+  "currency": "₽",
+  "invalidAmount": "Enter a valid amount (up to two decimal places).",
+  "chooseCategory": "Choose a category.",
+  "expenseSaved": "Expense saved.",
+  "saveError": "Could not save expense. Try again.",
+  "historyError": "Could not load expenses.",
+  "saving": "Saving…",
+  "comment": "Comment",
+  "editExpense": "Edit expense",
+  "saveChanges": "Save changes",
+  "deleteExpense": "Delete expense",
+  "deleteConfirmTitle": "Delete this expense?",
+  "deleteConfirmMessage": "This expense will be permanently removed from your history.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "expenseUpdated": "Expense updated.",
+  "expenseDeleted": "Expense deleted.",
+  "undo": "Undo",
+  "editError": "Could not update expense.",
+  "deleteError": "Could not delete expense.",
+  "recordMissing": "This expense no longer exists.",
+  "expenseDate": "Date",
+  "expenseTime": "Time",
+  "monthTotal": "Month total",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "monthStats": "This month",
+  "byCategory": "By category",
+  "dailyTrend": "Last 7 days",
+  "transactions": "Transactions",
+  "averagePerDay": "Daily average",
+  "share": "Share",
+  "noMonthExpenses": "No expenses this month",
+  "totalSpent": "Total spent",
+  "deltaLessPercent": "{percent}% less than last month",
+  "deltaMorePercent": "{percent}% more than last month",
+  "deltaSame": "Same as last month",
+  "@deltaLessPercent": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "@deltaMorePercent": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "monthlySpending": "Monthly spending",
+  "topCategories": "Top categories",
+  "activeCategories": "Active",
+  "monthDays": "Days in period",
+  "backToTop": "Back to top",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "generalPreferences": "General preferences",
+  "languageDescription": "App interface language",
+  "spendingHabits": "Spending & categories",
+  "manageCategories": "Expense categories",
+  "categoriesDescription": "Available categories",
+  "securityBackups": "Data & backups",
+  "cloudBackup": "Cloud backup",
+  "googleDrive": "Google Drive",
+  "driveConnectHint": "Sign in to save copies",
+  "driveNotConfigured": "Not set up yet",
+  "driveSetupNeeded": "Google Drive setup isn't finished yet",
+  "driveDisabled": "Google Drive API is disabled in the Google Cloud project",
+  "driveScope": "The app has no Drive permission — sign in again",
+  "driveSession": "Google session expired — sign in again",
+  "driveErrorGeneric": "Google Drive request failed",
+  "driveBackupNow": "Back up now",
+  "driveBackupHint": "All transactions will be saved to Google Drive",
+  "driveNoBackupsYet": "No copies saved yet",
+  "driveLastBackup": "Last copy: {stamp}",
+  "@driveLastBackup": {
+    "placeholders": {
+      "stamp": {
+        "type": "String"
+      }
+    }
+  },
+  "driveRestoreLatest": "Restore from Drive",
+  "driveSignOut": "Sign out",
+  "backupSaved": "Backup saved to Google Drive",
+  "backupFailed": "Couldn't save the backup",
+  "restoreDone": "Backup restored",
+  "restoreFailed": "Couldn't restore the backup",
+  "noBackupsFound": "No backups in Drive yet",
+  "localStorage": "Local storage",
+  "localStorageDescription": "Expenses stay on this device",
+  "backupNotReady": "Export & backups",
+  "aboutIntegrity": "About & privacy",
+  "appVersion": "App version",
+  "privacyTitle": "Privacy",
+  "privacyDescription": "Expense data stays on your device",
+  "storageStatus": "All expenses are stored on your device",
+  "privacyFooter": "No ads or tracking",
+  "categoriesCount": "8 categories",
+  "baseCurrency": "Base currency",
+  "baseCurrencyHint": "Currency used for expenses",
+  "currencyWarning": "Amounts keep their numbers — only the currency label changes.",
+  "apply": "Apply",
+  "currencyMismatch": "This backup is in {code}. Switch the app currency to it?",
+  "@currencyMismatch": {
+    "placeholders": {"code": {"type": "String"}}
+  },
+  "currencySoon": "Currency selection is coming soon",
+  "exportExpenses": "Export expenses",
+  "exportExpensesHint": "Save all transactions to a file",
+  "exportJson": "JSON backup",
+  "exportCsv": "CSV spreadsheet",
+  "exportEmpty": "No expenses to export",
+  "exportError": "Could not prepare export file",
+  "restoreExpenses": "Restore from backup",
+  "restoreExpensesHint": "Import expenses from a backup",
+  "restoreChooseMode": "Restore mode",
+  "restoreMerge": "Merge safely",
+  "restoreCurrencyConflict": "Only backups in the same currency can be merged.",
+  "restoreMergeHint": "Add new records, skip existing IDs",
+  "restoreReplace": "Replace everything",
+  "restoreReplaceHint": "Delete current expenses and load only records from the file",
+  "restorePreview": "In backup: {count} records",
+  "@restorePreview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreExisting": "On device: {count} records",
+  "@restoreExisting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreWarning": "All current expenses will be deleted. This cannot be undone.",
+  "restoreConfirm": "Restore",
+  "restoreCancel": "Cancel",
+  "restoreSuccess": "Added: {added}, skipped: {skipped}",
+  "@restoreSuccess": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreReplaced": "Replaced records: {count}",
+  "@restoreReplaced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreInvalid": "Could not read this backup. Check its format and version.",
+  "restoreFailed": "Restore failed. Your data was not changed.",
+  "categoriesManageTitle": "Manage categories",
+  "categoryAdd": "Add category",
+  "categoryNew": "New category",
+  "categoriesLabel": "Categories",
+  "expensesCount": "{count, plural, =1{1 expense} other{{count} expenses}}",
+  "@expensesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "categoryName": "Name",
+  "categoryIcon": "Icon",
+  "categoryColor": "Color",
+  "tags": "Tags",
+  "allTags": "All",
+  "addTag": "Add tag",
+  "categorySave": "Save",
+  "categoryArchived": "Archived",
+  "categoryArchive": "Archive",
+  "categoryRestore": "Restore",
+  "categoryArchiveHint": "Hidden from new expenses but retained in history.",
+  "categoryEdit": "Edit category",
+  "categoryNameInvalid": "Enter a name of 1–40 characters",
+  "categoryError": "Could not save category",
+  "categoryEmpty": "No categories yet",
+  "showAllCategoriesCount": "All {count}",
+  "@showAllCategoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showFewerCategories": "Show fewer categories"
+}
