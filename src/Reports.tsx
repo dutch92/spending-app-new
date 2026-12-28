@@ -130,6 +130,7 @@ function Swipe({
 }) {
   const x = useRef(0),
     y = useRef(0),
+    direction = useRef<"pending" | "left" | "ignore">("ignore"),
     offset = useRef(0),
     [dx, renderOffset] = useState(0);
   function move(n: number) {
@@ -138,26 +139,40 @@ function Swipe({
   }
   return (
     <div
-      className="swipe"
+      className={dx < 0 ? "swipe swiping" : "swipe"}
       onTouchStart={(e) => {
+        move(0);
+        direction.current = e.touches.length === 1 ? "pending" : "ignore";
         x.current = e.touches[0].clientX;
         y.current = e.touches[0].clientY;
       }}
       onTouchMove={(e) => {
+        if (direction.current === "ignore") return;
         const touch = e.touches[0];
-        move(
-          Math.abs(touch.clientY - y.current) > 40
-            ? 0
-            : Math.min(0, touch.clientX - x.current),
-        );
+        const horizontal = touch.clientX - x.current;
+        const vertical = Math.abs(touch.clientY - y.current);
+        // Decide once per gesture so vertical scrolling cannot turn into deletion.
+        if (direction.current === "pending") {
+          if (Math.max(Math.abs(horizontal), vertical) < 12) return;
+          direction.current = -horizontal > 1.5 * vertical ? "left" : "ignore";
+        }
+        if (vertical > 40 || e.touches.length !== 1)
+          direction.current = "ignore";
+        move(direction.current === "left" ? Math.min(0, horizontal) : 0);
       }}
-      onTouchCancel={() => move(0)}
+      onTouchCancel={() => {
+        direction.current = "ignore";
+        move(0);
+      }}
       onTouchEnd={() => {
-        if (offset.current < -90) erase();
+        if (direction.current === "left" && offset.current < -90) erase();
+        direction.current = "ignore";
         move(0);
       }}
     >
-      <div style={{ transform: "translateX(" + dx + "px)" }}>{children}</div>
+      <div style={dx ? { transform: "translateX(" + dx + "px)" } : undefined}>
+        {children}
+      </div>
     </div>
   );
 }

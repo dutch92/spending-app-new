@@ -265,19 +265,17 @@ for (const currency of ["RUB", "USD"])
       };
       await p.addStyleTag({ content: ":root{--safe:60px;--bottom:34px}" });
       await tab(p, "Settings");
-      await p
-        .locator("[type=file]")
-        .setInputFiles({
-          ...file(currency),
-          buffer: Buffer.from(
-            JSON.stringify({
-              ...backup,
-              currency,
-              categories,
-              expenses: [...expenses, ...extra],
-            }),
-          ),
-        });
+      await p.locator("[type=file]").setInputFiles({
+        ...file(currency),
+        buffer: Buffer.from(
+          JSON.stringify({
+            ...backup,
+            currency,
+            categories,
+            expenses: [...expenses, ...extra],
+          }),
+        ),
+      });
       await p.getByText("Merge safely").click();
       await p.getByRole("button", { name: "Restore", exact: true }).click();
       await expect(p.locator(".toast")).toBeVisible();
@@ -300,12 +298,35 @@ for (const currency of ["RUB", "USD"])
       await expect(p.locator(".top")).toBeVisible();
       await p.locator(".top").click();
       const swipe = p.locator(".swipe").first();
-      await swipe.dispatchEvent("touchstart", {
-        touches: [{ clientX: 260, clientY: 350, identifier: 1 }],
-      });
-      await swipe.dispatchEvent("touchmove", {
-        touches: [{ clientX: 60, clientY: 350, identifier: 1 }],
-      });
+      const touch = (type: string, clientX: number, clientY: number) =>
+        swipe.dispatchEvent(type, {
+          touches: [{ clientX, clientY, identifier: 1 }],
+        });
+      const idle = async () => {
+        await expect(swipe).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+        await expect(swipe.locator(":scope > div")).toHaveCSS(
+          "transform",
+          "none",
+        );
+      };
+      await idle();
+      await touch("touchstart", 260, 350);
+      await touch("touchmove", 253, 345);
+      await idle();
+      await touch("touchmove", 245, 321);
+      await idle();
+      await touch("touchmove", 120, 320);
+      await swipe.dispatchEvent("touchend");
+      await idle();
+      await expect(p.locator(".days .row")).toHaveCount(43);
+      await touch("touchstart", 260, 350);
+      await touch("touchmove", 140, 350);
+      await expect(swipe).toHaveCSS("background-color", "rgb(168, 68, 59)");
+      await swipe.dispatchEvent("touchcancel");
+      await idle();
+      await expect(p.locator(".days .row")).toHaveCount(43);
+      await touch("touchstart", 260, 350);
+      await touch("touchmove", 60, 350);
       await swipe.dispatchEvent("touchend");
       await expect(p.locator(".days .row")).toHaveCount(42);
       await p.getByText("Undo").click();
