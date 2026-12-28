@@ -13,6 +13,44 @@ test.beforeEach(async ({ page }) => {
   await expect(page).toHaveTitle("Spending App");
   await expect(page.locator(".grid")).toBeVisible();
 });
+test("focus highlights the underline without framing amount or comment", async ({
+  page,
+}) => {
+  for (const scope of ["section:visible", "dialog"]) {
+    const form = page.locator(scope);
+    for (const [field, line] of [
+      [".amount", ".amount > span"],
+      [".details > label", ".details > label"],
+    ]) {
+      const input = form.locator(field + " input");
+      await input.tap();
+      await expect(input).toBeFocused();
+      await expect(form.locator(field)).toHaveCSS("outline-style", "none");
+      await expect(input).toHaveCSS("outline-style", "none");
+      await expect(form.locator(line)).not.toHaveCSS("box-shadow", "none");
+      if (process.env.CAPTURES && scope === "section:visible") {
+        await form
+          .locator("main")
+          .screenshot({
+            path:
+              "/tmp/focus-" +
+              (field === ".amount" ? "amount" : "comment") +
+              ".png",
+          });
+      }
+      await input.blur();
+      await expect(form.locator(line)).toHaveCSS("box-shadow", "none");
+    }
+    if (scope === "section:visible") {
+      await page.getByLabel("Expense amount").fill("12");
+      await page.getByText("Cafe").click();
+      await page.getByText("Save expense").click();
+      await expect(page.getByText("Expense saved.")).toBeVisible();
+      await tab(page, "History");
+      await page.locator(".days .row").click();
+    }
+  }
+});
 test("purchase, offline, edit, deletion", async ({
   page: p,
   context,
